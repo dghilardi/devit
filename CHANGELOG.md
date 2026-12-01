@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] 2026-12-01
+
 ### Compatibility
 
 - Builds now require Rust 1.95 or newer.
