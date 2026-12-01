@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Compatibility
+
+- Builds now require Rust 1.95 or newer.
+
+### Changed
+- Refresh Rust dependencies to latest compatible stable versions (including `kube` 5.2.0, `k8s-openapi` 0.29.0 with `v1_33`, `similar` 3.2.1, `toml` 1.2.3, and updated `tokio`/`rustls` lockfile dependencies).
+
 ## [0.9.0] 2026-10-06
 
 ### Added

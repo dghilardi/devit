@@ -20,7 +20,9 @@ jobs:
           toolchain: stable
 
       - name: Run tests
-        run: cargo test --verbose
+        env:
+          LC_ALL: C
+        run: cargo test --locked --verbose
 
       - name: Publish to crates.io
         run: cargo publish --token ${{ secrets.CARGO_REGISTRY_TOKEN }}

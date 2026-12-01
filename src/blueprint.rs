@@ -42,38 +42,11 @@ impl Blueprint {
         if unified {
             for group in diff.grouped_ops(3) {
                 for op in group {
-                    match op {
-                        similar::DiffOp::Equal { old_index, len, .. } => {
-                            for line in &diff.old_slices()[old_index..old_index + len] {
-                                print!(" {}", style(line).dim());
-                            }
-                        }
-                        similar::DiffOp::Delete {
-                            old_index, old_len, ..
-                        } => {
-                            for line in &diff.old_slices()[old_index..old_index + old_len] {
-                                print!("-{}", style(line).red());
-                            }
-                        }
-                        similar::DiffOp::Insert {
-                            new_index, new_len, ..
-                        } => {
-                            for line in &diff.new_slices()[new_index..new_index + new_len] {
-                                print!("+{}", style(line).green());
-                            }
-                        }
-                        similar::DiffOp::Replace {
-                            old_index,
-                            old_len,
-                            new_index,
-                            new_len,
-                        } => {
-                            for line in &diff.old_slices()[old_index..old_index + old_len] {
-                                print!("-{}", style(line).red());
-                            }
-                            for line in &diff.new_slices()[new_index..new_index + new_len] {
-                                print!("+{}", style(line).green());
-                            }
+                    for change in diff.iter_changes(&op) {
+                        match change.tag() {
+                            ChangeTag::Equal => print!(" {}", style(change.value()).dim()),
+                            ChangeTag::Delete => print!("-{}", style(change.value()).red()),
+                            ChangeTag::Insert => print!("+{}", style(change.value()).green()),
                         }
                     }
                 }
